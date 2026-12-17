@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream-50 text-forest-800;
+  }
+  ::selection {
+    background: #e7d9c3;
+    color: #203027;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-cream-50 shadow-card transition hover:bg-forest-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500 focus-visible:ring-offset-2;
+  }
+  .btn-clay {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-clay-500 px-6 py-3 text-sm font-semibold text-white shadow-card transition hover:bg-clay-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-400 focus-visible:ring-offset-2;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-300/70 px-6 py-3 text-sm font-semibold text-forest-700 transition hover:border-forest-500 hover:bg-forest-50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-cream-300 bg-white px-4 py-3 text-[15px] text-forest-900 placeholder:text-forest-300 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-forest-500/20;
+  }
+  .label {
+    @apply mb-1.5 block text-[13px] font-semibold text-forest-600;
+  }
+  .card {
+    @apply rounded-3xl border border-cream-200 bg-white shadow-card;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full bg-forest-50 px-3 py-1 text-xs font-medium text-forest-600;
+  }
+  .section-title {
+    @apply font-serif text-3xl leading-tight text-forest-800 sm:text-4xl;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-clay-500;
+  }
+}
+
+.grain {
+  background-image: radial-gradient(rgba(32, 48, 39, 0.055) 1px, transparent 1px);
+  background-size: 7px 7px;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
