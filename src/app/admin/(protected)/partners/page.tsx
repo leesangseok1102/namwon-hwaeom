@@ -30,10 +30,12 @@ const STATUS_CLASSES: Record<string, string> = {
 
 const SERVICE_LABELS: Record<string, string> = {
   full: "전체 위탁",
+  partial: "부분 위탁",
   marketing: "예약·SNS 마케팅",
   cleaning: "청소·린넨",
   facility: "시설관리·집수리",
   check: "긴급 확인·점검",
+  cctv: "원격 CCTV",
 };
 
 const PARTNER_TYPE_LABELS: Record<string, string> = {

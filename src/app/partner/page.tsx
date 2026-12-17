@@ -4,6 +4,7 @@ import LandscapeBackdrop from "@/components/landscape-backdrop";
 import PartnerInquiryForm from "@/components/partner-inquiry-form";
 import CopyButton from "@/components/copy-button";
 import MarketingScenarios from "@/components/marketing-scenarios";
+import ServiceBuilder from "@/components/service-builder";
 import { REFERENCE_CAPTION, REFERENCE_CREDIT, stayImages } from "@/content/stay-images";
 import { siteUrl } from "@/lib/ota";
 
@@ -223,6 +224,10 @@ const FAQ = [
     q: "집이 멀리 있는데 괜찮을까요?",
     a: "담당자가 직접 가서 확인합니다. 동파·누수·문단속 같은 긴급 상황은 사진으로 보고드리고, 수리는 사전 견적 후 진행합니다.",
   },
+  {
+    q: "CCTV 설치도 맡길 수 있나요?",
+    a: "네. 시설·출입·주차를 휴대폰으로 보는 CCTV를 진솔루션 기준 견적으로 함께 설치합니다. 4채널(카메라 4대) 기준 849,900~999,900원(VAT 별도)이고 기본 A/S는 3년입니다. 위 간편 견적 계산기로 대수별 금액을 먼저 확인하실 수 있습니다.",
+  },
 ];
 
 const OWNER_MESSAGE = `안녕하세요, 남원읍 여행입니다.
@@ -283,14 +288,14 @@ export default function PartnerPage() {
               <li>· 매달 정산 리포트</li>
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="#apply" className="btn-clay">
-                파트너 상담 신청
+              <Link href="#plan" className="btn-clay">
+                서비스 골라 견적 보기
               </Link>
               <Link
-                href="/partner/login"
+                href="#apply"
                 className="inline-flex items-center justify-center rounded-full border border-cream-100/35 px-6 py-3 text-sm font-semibold text-cream-50 transition hover:bg-white/10"
               >
-                파트너 로그인
+                파트너 상담 신청
               </Link>
             </div>
 
@@ -351,8 +356,21 @@ export default function PartnerPage() {
           </div>
         </section>
 
+        {/* 서비스 조합 선택 — 필요한 항목만 체크해 예상 견적과 함께 상담 신청 */}
+        <section id="plan" className="scroll-mt-20 bg-cream-100/60 py-20">
+          <div className="wrap">
+            <p className="eyebrow">Build Your Plan</p>
+            <h2 className="section-title mt-2">필요한 서비스만 골라 맡기세요</h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-forest-600">
+              위탁 운영·마케팅·청소·집수리·원격 CCTV 중 지금 필요한 것만 체크하시면 예상 견적이 바로 나옵니다. 그 구성 그대로 상담을
+              신청하시면 현장 확인 뒤 확정해 드립니다.
+            </p>
+            <ServiceBuilder />
+          </div>
+        </section>
+
         {/* 서비스 표 */}
-        <section id="services" className="scroll-mt-20 bg-cream-100/60 py-20">
+        <section id="services" className="scroll-mt-20 py-20">
           <div className="wrap">
             <p className="eyebrow">Services</p>
             <h2 className="section-title mt-2">맡길 수 있는 일</h2>

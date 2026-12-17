@@ -6,7 +6,7 @@ import { normalizeChannel } from "@/lib/channel";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const ALLOWED_SERVICES = new Set(["full", "marketing", "cleaning", "facility", "check"]);
+const ALLOWED_SERVICES = new Set(["full", "partial", "marketing", "cleaning", "facility", "check", "cctv"]);
 const MAX_PER_HOUR = 6;
 
 function clip(value: unknown, max: number): string | null {
