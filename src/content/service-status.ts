@@ -31,7 +31,7 @@ export const SERVICE_STATUS: ServiceStatusRow[] = [
   {
     label: "숙소·옵션·요금 안내",
     state: "live",
-    detail: "숙소 4곳의 옵션별 가격을 비교할 수 있습니다. 1호점은 요금 상담입니다.",
+    detail: "숙소 3곳(1호점 화음휴양펜션 + 시범 2곳)의 옵션별 가격을 비교할 수 있습니다. 1호점은 요금 상담입니다.",
   },
   {
     label: "마감 날짜 확인",
@@ -62,7 +62,7 @@ export const SERVICE_STATUS: ServiceStatusRow[] = [
   {
     label: "숙소 사진·후기",
     state: "planned",
-    detail: "지금은 공개 자료를 쓴 참고 이미지만 있습니다. 실제 촬영본과 후기는 확보한 뒤 공개합니다.",
+    detail: "지금은 시범 제작 이미지만 있습니다(‘참고 이미지 · 시범 데모’ 표기). 실제 촬영본과 후기는 확보한 뒤 공개합니다.",
   },
   {
     label: "에어비앤비 자동 동기화",

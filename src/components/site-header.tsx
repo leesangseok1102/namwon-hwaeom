@@ -30,7 +30,7 @@ export default function SiteHeader() {
               남원읍 여행
             </span>
             <span className="block text-[10px] font-medium tracking-[0.18em] text-forest-500">
-              BONGMYEONG · HOENGSEONG
+              JEJU · NAMWONEUP
             </span>
           </span>
         </Link>

@@ -585,7 +585,7 @@ export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitI
             rows={4}
             maxLength={1000}
             className="field resize-y"
-            placeholder="이용 인원, 원하는 체험, 도착 시간 등 편하게 적어 주세요."
+            placeholder="이용 인원, 원하는 객실, 도착 시간 등 편하게 적어 주세요."
             buttonLabel="말로 문의하기"
             hint="마이크를 누르고 말하면 글로 바뀝니다. 여러 번 나눠 말해도 이어서 붙습니다."
           />

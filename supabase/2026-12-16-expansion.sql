@@ -101,7 +101,7 @@ values
     'published',
     false,
     30,
-    'house',
+    'pension',
     'demo',
     '시범 데모 · 실제 운영 정보 아님'
   )

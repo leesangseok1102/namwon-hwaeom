@@ -21,7 +21,7 @@ export default function StatusBoard({ compact = false }: { compact?: boolean }) 
         <p className="text-[11px] text-forest-400">{STATUS_UPDATED_AT} 기준</p>
       </div>
       <p className="mt-1.5 text-[12px] leading-relaxed text-forest-500">
-        2027년 정식 운영을 준비하는 시범 안내 페이지입니다. 아래 표에 적힌 것만 실제로 됩니다.
+        화음휴양펜션 소개용 시범 안내 페이지입니다. 아래 표에 적힌 것만 실제로 됩니다.
       </p>
 
       <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">

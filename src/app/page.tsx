@@ -258,10 +258,10 @@ export default async function HomePage() {
           <div className="wrap grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div className="lg:sticky lg:top-24">
               <p className="eyebrow">Inquiry</p>
-              <h2 className="section-title mt-2">숙박·체험 문의</h2>
+              <h2 className="section-title mt-2">숙박 문의</h2>
               <p className="mt-4 text-[15px] leading-relaxed text-forest-600">
-                숙소와 옵션, 원하는 날짜와 인원을 남겨 주시면 담당자가 확인 후 연락드립니다. 단체·체험·장기
-                체류도 같은 폼으로 접수됩니다.
+                숙소와 옵션, 원하는 날짜와 인원을 남겨 주시면 담당자가 확인 후 연락드립니다. 단체·장기 체류도
+                같은 폼으로 접수됩니다.
               </p>
 
               <ul className="mt-8 space-y-4 text-[14px] text-forest-600">
