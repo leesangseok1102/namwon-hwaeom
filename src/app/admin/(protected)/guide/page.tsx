@@ -47,8 +47,8 @@ export default function AdminGuidePage() {
       <GuideTabs />
 
       <div className="rounded-2xl border border-cream-200 bg-cream-50 px-5 py-4 text-[12px] leading-relaxed text-forest-600">
-        <strong className="font-semibold text-forest-800">숙소 사진</strong>은 지금 공개 자료를 쓴 참고 이미지입니다(사진마다 ‘참고
-        이미지 · 정식 오픈 시 실사 교체’ 표시). 실제 촬영본이 나오면 사진 폴더(`public/images/stays`)의 파일만 같은 이름으로
+        <strong className="font-semibold text-forest-800">숙소 사진</strong>은 지금 시범 제작 이미지입니다(사진마다 ‘참고
+        이미지 · 시범 데모’ 표시). 실제 촬영본이 나오면 사진 폴더(`public/images/stays`)의 파일만 같은 이름으로
         바꾸면 홈·숙소 상세·파트너 화면에 함께 반영됩니다. 사진 출처와 사용 조건은 그 폴더의 출처표에 정리해 두었습니다.
       </div>
 

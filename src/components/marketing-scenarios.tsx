@@ -64,7 +64,7 @@ export default function MarketingScenarios({ baseUrl, compact = false }: { baseU
       </div>
 
       <p className="mt-4 rounded-2xl border border-cream-200 bg-white px-4 py-3 text-[12px] leading-relaxed text-forest-500">
-        촬영은 마을 현장에서 실제로 하고, 게시 전에 촌장·사무장과 한 번 확인합니다. 스크립트의 인물·상황은 예시이며, 실제
+        촬영은 실제 현장에서 하고, 게시 전에 펜션 사장님과 한 번 확인합니다. 스크립트의 인물·상황은 예시이며, 실제
         손님 얼굴은 동의 없이 쓰지 않습니다.
       </p>
     </section>
