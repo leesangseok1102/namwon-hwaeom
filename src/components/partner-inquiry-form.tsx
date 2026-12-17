@@ -145,7 +145,7 @@ export default function PartnerInquiryForm() {
           <label className="label" htmlFor="location">
             위치 <span className="text-forest-400">(선택)</span>
           </label>
-          <input id="location" name="location" maxLength={120} className="field" placeholder="예: 제주군 청일면 남원읍" />
+          <input id="location" name="location" maxLength={120} className="field" placeholder="예: 남원읍 태흥리" />
         </div>
         <div>
           <label className="label" htmlFor="rooms">

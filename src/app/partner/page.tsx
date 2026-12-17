@@ -274,7 +274,7 @@ export default function PartnerPage() {
               맡기면 저희가 관리합니다.
             </h1>
             <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-cream-100/85">
-              남원읍에서 직접 살고 일하는 사람이 예약·청소·수리·점검을 맡습니다.
+              예약·응대·청소·수리·점검을 남원읍 현장에서 직접 맡습니다.
               멀리 계셔도 집 걱정 없이 지내실 수 있도록, 필요한 만큼만 골라 맡기세요.
             </p>
             <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-cream-100/85">
@@ -541,7 +541,7 @@ export default function PartnerPage() {
               이런 일을 맡길 수 있습니다
             </h2>
             <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-forest-600">
-              남원읍 안에 살고 있는 사람이 직접 가 보고, 고치고, 청소합니다. 전화 한 통이면 되는 일을
+              담당자가 직접 가 보고, 고치고, 청소합니다. 전화 한 통이면 되는 일을
               멀리서 걱정하지 않으셔도 됩니다.
             </p>
 
