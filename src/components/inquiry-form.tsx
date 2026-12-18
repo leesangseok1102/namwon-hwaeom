@@ -6,7 +6,7 @@ import { CHANNEL_COOKIE } from "@/components/channel-tracker";
 import DictationTextarea from "@/components/dictation-textarea";
 import { formatKrw } from "@/lib/format";
 import { receiptOf } from "@/lib/inquiry";
-import { isRangeBlocked, onInquiryTarget, onStaySearch } from "@/lib/stay-search";
+import { isRangeBlocked, onCourseSelect, onInquiryTarget, onStaySearch } from "@/lib/stay-search";
 
 type UnitOption = {
   id: string;
@@ -28,6 +28,8 @@ type Props = {
   pensions: PensionOption[];
   defaultPensionSlug?: string;
   defaultUnitId?: string;
+  /** 코스 문의 — 코스 카드에서 넘어오면 코스 이름을 먼저 보여 준다. */
+  course?: { slug: string; title: string } | null;
   /** 옵션(unit)별 마감 날짜(YYYY-MM-DD). 자체 확정 예약 + 에어비앤비 iCal + 네이버 예약 + 차단 */
   blockedDates?: Record<string, string[]>;
 };
@@ -35,7 +37,7 @@ type Props = {
 type State =
   | { kind: "idle" }
   | { kind: "error"; message: string }
-  | { kind: "done"; receipt: string; pensionName: string; unitName: string | null };
+  | { kind: "done"; receipt: string; pensionName: string; unitName: string | null; courseTitle: string | null };
 
 const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -88,7 +90,26 @@ function readChannelCookie(): Record<string, unknown> {
   return {};
 }
 
-export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitId, blockedDates = {} }: Props) {
+export default function InquiryForm({
+  pensions,
+  defaultPensionSlug,
+  defaultUnitId,
+  course = null,
+  blockedDates = {},
+}: Props) {
+  const [courseSlug, setCourseSlug] = useState(course?.slug ?? "");
+  const [courseLabel, setCourseLabel] = useState(course?.title ?? "");
+
+  // 코스 카드의 ‘이 코스로 예약 문의’를 누르면 그 코스가 여기로 들어온다.
+  useEffect(
+    () =>
+      onCourseSelect((slug) => {
+        setCourseSlug(slug);
+        setCourseLabel(course && course.slug === slug ? course.title : slug);
+      }),
+    [course],
+  );
+
   const initialPensionId = useMemo(() => {
     const matched = pensions.find((pension) => pension.slug === defaultPensionSlug);
     return matched?.id ?? "";
@@ -215,6 +236,7 @@ export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitI
     const payload = {
       pensionId,
       unitId,
+      course: courseSlug || null,
       guestName: String(formData.get("guestName") ?? ""),
       phone: String(formData.get("phone") ?? ""),
       email: String(formData.get("email") ?? ""),
@@ -254,6 +276,7 @@ export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitI
         receipt,
         pensionName: selectedPension?.name ?? "숙소 미지정",
         unitName: selectedUnit?.name ?? null,
+        courseTitle: courseLabel || null,
       });
       form.reset();
       setUnitId("");
@@ -278,6 +301,7 @@ export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitI
         </span>
         <h3 className="mt-5 font-serif text-2xl font-bold text-forest-800">문의가 접수되었습니다</h3>
         <p className="mt-2 max-w-sm text-sm leading-relaxed text-forest-600">
+          {state.courseTitle ? `‘${state.courseTitle}’ 코스 · ` : ""}
           {state.pensionName}
           {state.unitName ? ` · ${state.unitName}` : ""} 문의로 접수했습니다. 남겨 주신 연락처로 확인 후
           순차적으로 연락드리겠습니다.
@@ -310,6 +334,23 @@ export default function InquiryForm({ pensions, defaultPensionSlug, defaultUnitI
 
   return (
     <form onSubmit={onSubmit} className="card p-6 sm:p-8" noValidate={false}>
+      {courseSlug && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-forest-200 bg-forest-50/70 px-4 py-3">
+          <p className="text-[13px] leading-relaxed text-forest-700">
+            <span className="font-semibold">코스 문의</span> · {courseLabel || courseSlug}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setCourseSlug("");
+              setCourseLabel("");
+            }}
+            className="text-[11px] font-medium text-forest-500 underline underline-offset-2"
+          >
+            코스 빼기
+          </button>
+        </div>
+      )}
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="pensionId">

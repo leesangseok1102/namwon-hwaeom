@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 
 const NAV = [
-  { href: "/#stay", label: "숙박" },
-  { href: "/#village", label: "마을 이야기" },
+  { href: "/#course", label: "코스" },
+  { href: "/#stay", label: "숙소" },
+  { href: "/#places", label: "장소·먹거리" },
   { href: "/#inquiry", label: "예약 문의" },
 ];
 
@@ -46,7 +47,7 @@ export default function SiteHeader() {
             </Link>
           ))}
           <Link href="/#inquiry" className="btn-primary !px-5 !py-2.5">
-            숙박 문의
+            코스 문의
           </Link>
         </nav>
 
@@ -81,7 +82,7 @@ export default function SiteHeader() {
               </Link>
             ))}
             <Link href="/#inquiry" onClick={() => setOpen(false)} className="btn-primary mt-2 mb-3">
-              숙박 문의하기
+              코스 문의하기
             </Link>
             <Link
               href="/admin"

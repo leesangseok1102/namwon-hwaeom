@@ -5,7 +5,7 @@
  * STATUS_UPDATED_AT을 갱신하면 홈·숙소 화면에 같이 반영된다.
  */
 
-export const STATUS_UPDATED_AT = "2026-12-17";
+export const STATUS_UPDATED_AT = "2026-12-18";
 
 export type FeatureState = "live" | "conditional" | "planned";
 
@@ -29,9 +29,19 @@ export type ServiceStatusRow = {
 
 export const SERVICE_STATUS: ServiceStatusRow[] = [
   {
-    label: "숙소·옵션·요금 안내",
+    label: "코스 안내",
     state: "live",
-    detail: "숙소 3곳(1호점 화음휴양펜션 + 시범 2곳)의 옵션별 가격을 비교할 수 있습니다. 1호점은 요금 상담입니다.",
+    detail: "화음휴양펜션을 중심으로 한 남원읍 코스 1개를 장소 6곳·예시 일정으로 안내합니다.",
+  },
+  {
+    label: "숙소·객실 안내",
+    state: "live",
+    detail: "1호점 화음휴양펜션 5실의 객실 구성을 볼 수 있습니다. 요금은 상담 후 안내합니다.",
+  },
+  {
+    label: "코스별 문의 · 유입 기록",
+    state: "live",
+    detail: "‘이 코스로 예약 문의’를 누르면 코스가 문의에 함께 기록되고, 코스별 방문도 따로 쌓입니다.",
   },
   {
     label: "마감 날짜 확인",

@@ -57,6 +57,7 @@ export async function POST(request: NextRequest) {
   const guestsRaw = Number(body.guests ?? 0);
   const pensionId = raw(body.pensionId, 40);
   const unitId = raw(body.unitId, 40);
+  const course = raw(body.course, 60);
   const consent = body.consent === true;
 
   if (!guestName || guestName.length < 1) {
@@ -180,6 +181,7 @@ export async function POST(request: NextRequest) {
         guests,
         message: message || null,
         channel,
+        course,
         utm_source: raw(body.utmSource, 64),
         utm_medium: raw(body.utmMedium, 64),
         utm_campaign: raw(body.utmCampaign, 96),

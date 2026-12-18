@@ -28,6 +28,7 @@ export async function POST(request: NextRequest) {
   const utmMedium = raw(body.utmMedium, 64);
   const utmCampaign = raw(body.utmCampaign, 96);
   const referrer = raw(body.referrer, 300);
+  const course = raw(body.course, 60);
   const channel = normalizeChannel({ utmSource, utmMedium, utmCampaign, referrer });
 
   try {
@@ -39,6 +40,7 @@ export async function POST(request: NextRequest) {
       utm_campaign: utmCampaign,
       referrer,
       session_id: sessionId,
+      course,
     });
   } catch (error) {
     console.error("[api/visits] 저장 실패", error);

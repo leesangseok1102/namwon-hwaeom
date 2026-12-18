@@ -11,6 +11,24 @@ export const STAY_SEARCH_EVENT = "namwon:stay-search";
 /** 숙소 카드의 ‘예약 문의’를 눌렀을 때 문의 폼에 숙소·옵션을 넘기는 이벤트. */
 export const INQUIRY_TARGET_EVENT = "namwon:inquiry-target";
 
+/** 코스 카드의 ‘이 코스로 문의’를 눌렀을 때 문의 폼에 코스를 넘기는 이벤트. */
+export const COURSE_SELECT_EVENT = "namwon:course-select";
+
+export function emitCourseSelect(courseSlug: string): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new CustomEvent<string>(COURSE_SELECT_EVENT, { detail: courseSlug }));
+}
+
+export function onCourseSelect(handler: (courseSlug: string) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const listener = (event: Event) => {
+    const detail = (event as CustomEvent<string>).detail;
+    if (detail) handler(detail);
+  };
+  window.addEventListener(COURSE_SELECT_EVENT, listener);
+  return () => window.removeEventListener(COURSE_SELECT_EVENT, listener);
+}
+
 export type InquiryTarget = { pensionSlug: string; unitId?: string };
 
 export function emitInquiryTarget(value: InquiryTarget): void {

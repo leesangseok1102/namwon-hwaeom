@@ -1,19 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { CHANNEL_COOKIE } from "@/components/channel-tracker";
 import DictationTextarea from "@/components/dictation-textarea";
 import { receiptOf } from "@/lib/inquiry";
-import { getPlan, subscribePlan, type PartnerPlan } from "@/lib/partner-plan";
 
 const SERVICES = [
-  { value: "full", label: "전체 위탁 운영 대행" },
-  { value: "partial", label: "부분 위탁 운영" },
-  { value: "marketing", label: "온라인 예약·SNS 마케팅" },
-  { value: "cleaning", label: "청소·린넨·입퇴실 정비" },
-  { value: "facility", label: "시설관리·집수리" },
-  { value: "check", label: "부재 중 긴급 확인·점검" },
-  { value: "cctv", label: "스마트폰 원격 CCTV" },
+  { value: "full", label: "전체 운영 (예약·청소·시설)" },
+  { value: "partial", label: "예약·마케팅만" },
+  { value: "cleaning", label: "청소·입퇴실 정비" },
+  { value: "facility", label: "시설 점검·수리" },
+  { value: "check", label: "긴급 확인·점검" },
 ];
 
 type State =
@@ -41,20 +38,6 @@ export default function PartnerInquiryForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
   const [submitting, setSubmitting] = useState(false);
   const [services, setServices] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
-  const [filled, setFilled] = useState(false);
-
-  // /partner의 서비스 조합에서 ‘이 구성으로 상담 신청’을 누르면 그 선택이 여기로 들어온다.
-  useEffect(() => {
-    const apply = (plan: PartnerPlan | null) => {
-      if (!plan) return;
-      setServices(plan.services);
-      setMessage(plan.message);
-      setFilled(true);
-    };
-    apply(getPlan());
-    return subscribePlan(() => apply(getPlan()));
-  }, []);
 
   async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -99,8 +82,6 @@ export default function PartnerInquiryForm() {
       setState({ kind: "done", receipt: receiptOf(result.id ?? "") });
       form.reset();
       setServices([]);
-      setMessage("");
-      setFilled(false);
     } catch {
       setState({ kind: "error", message: "네트워크 오류로 접수하지 못했습니다. 잠시 후 다시 시도해 주세요." });
     } finally {
@@ -166,7 +147,7 @@ export default function PartnerInquiryForm() {
           <label className="label" htmlFor="location">
             위치 <span className="text-forest-400">(선택)</span>
           </label>
-          <input id="location" name="location" maxLength={120} className="field" placeholder="예: 남원읍 태흥리" />
+          <input id="location" name="location" maxLength={120} className="field" placeholder="예: 서귀포시 남원읍 태흥리" />
         </div>
         <div>
           <label className="label" htmlFor="rooms">
@@ -195,10 +176,7 @@ export default function PartnerInquiryForm() {
       </div>
 
       <fieldset className="mt-4">
-        <legend className="label">
-          필요한 서비스 (복수 선택)
-          {filled && <span className="ml-2 font-normal text-clay-600">위에서 고른 구성이 채워졌습니다.</span>}
-        </legend>
+        <legend className="label">필요한 서비스 (복수 선택)</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {SERVICES.map((service) => (
             <label key={service.value} className="flex items-center gap-2 rounded-xl border border-cream-300 bg-white px-3.5 py-3 text-[13px] text-forest-700 has-[:checked]:border-forest-500 has-[:checked]:bg-forest-50">
@@ -230,11 +208,9 @@ export default function PartnerInquiryForm() {
           rows={4}
           maxLength={1000}
           className="field resize-y"
-          placeholder="예: 주말에만 내려오는 집인데 겨울 동파 확인이 필요합니다. 데크 보수도 같이 보고 싶습니다."
+          placeholder="예: 예약 응대와 청소만 맡기고 싶습니다. 주말 위주로 손님이 들어옵니다."
           buttonLabel="말로 입력"
           hint="마이크를 누르고 말하면 글로 바뀝니다."
-          value={message}
-          onChange={setMessage}
         />
       </div>
 

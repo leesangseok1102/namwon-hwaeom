@@ -94,6 +94,7 @@ export type Inquiry = {
   guests: number | null;
   message: string | null;
   channel: string;
+  course: string | null;
   utm_source: string | null;
   utm_medium: string | null;
   utm_campaign: string | null;
@@ -115,6 +116,7 @@ export type Visit = {
   channel: string | null;
   utm_source: string | null;
   session_id: string | null;
+  course: string | null;
   created_at: string;
 };
 

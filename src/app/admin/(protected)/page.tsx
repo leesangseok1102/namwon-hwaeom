@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getChannelStats, getInquiryCounts, getMonthlyInquiryCount, getPartnerInquiryCount, getRecentInquiries } from "@/lib/data";
+import { getChannelStats, getCourseStats, getInquiryCounts, getMonthlyInquiryCount, getPartnerInquiryCount, getRecentInquiries } from "@/lib/data";
+import { courseTitle } from "@/content/courses";
 import { hasDatabaseConfig } from "@/lib/supabase";
 import { channelLabel } from "@/lib/channel";
 import { formatDateTime, monthInSeoul, STATUS_CLASSES, STATUS_LABELS, stayLabel } from "@/lib/format";
@@ -14,12 +15,13 @@ export const metadata: Metadata = {
 
 export default async function AdminDashboardPage() {
   const month = monthInSeoul();
-  const [counts, monthCount, channels, recent, partnerNew] = await Promise.all([
+  const [counts, monthCount, channels, recent, partnerNew, courses] = await Promise.all([
     getInquiryCounts(),
     getMonthlyInquiryCount(month),
     getChannelStats(30),
     getRecentInquiries(6),
     getPartnerInquiryCount(),
+    getCourseStats(30),
   ]);
 
   const maxVisits = Math.max(1, ...channels.map((item) => item.visits));
@@ -157,6 +159,31 @@ export default async function AdminDashboardPage() {
             </ul>
           </div>
         </div>
+      </section>
+
+      <section className="card overflow-hidden">
+        <div className="flex items-center justify-between gap-3 border-b border-cream-200 px-6 py-5">
+          <div>
+            <h2 className="font-serif text-lg font-bold text-forest-900">코스별 유입 · 문의</h2>
+            <p className="mt-1 text-[12px] text-forest-400">최근 30일 · “이 코스로 예약 문의”를 누른 횟수와 접수된 문의</p>
+          </div>
+        </div>
+        {courses.length === 0 ? (
+          <p className="px-6 py-8 text-center text-[13px] text-forest-400">
+            아직 코스 유입 기록이 없습니다. 코스 화면을 열거나 ‘이 코스로 예약 문의’를 누르면 여기에 쌓입니다.
+          </p>
+        ) : (
+          <ul className="divide-y divide-cream-200">
+            {courses.map((row) => (
+              <li key={row.course} className="flex flex-col gap-1 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span className="text-[13px] font-semibold text-forest-800">{courseTitle(row.course)}</span>
+                <span className="text-[12px] text-forest-500">
+                  코스 화면 {row.visits} · 문의 클릭 {row.inquiryClicks} · 접수 {row.inquiries}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section className="card overflow-hidden">

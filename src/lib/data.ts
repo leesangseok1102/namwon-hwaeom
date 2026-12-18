@@ -193,6 +193,68 @@ export async function getChannelStats(sinceDays = 30): Promise<ChannelStat[]> {
     .sort((a, b) => b.inquiries - a.inquiries || b.visits - a.visits);
 }
 
+export type CourseStat = {
+  course: string;
+  visits: number;
+  inquiryClicks: number;
+  inquiries: number;
+};
+
+/**
+ * 코스별 유입·문의(최근 N일).
+ * 방문 기록(visits)의 `course` 와 문의(inquiries)의 `course` 를 함께 센다.
+ * “코스로 데려온 예약”을 세는 최소 근거다.
+ */
+export async function getCourseStats(sinceDays = 30): Promise<CourseStat[]> {
+  const since = new Date();
+  since.setDate(since.getDate() - sinceDays);
+  const map = new Map<string, CourseStat>();
+
+  function row(course: string): CourseStat {
+    const found = map.get(course);
+    if (found) return found;
+    const created = { course, visits: 0, inquiryClicks: 0, inquiries: 0 };
+    map.set(course, created);
+    return created;
+  }
+
+  try {
+    const { data, error } = await db()
+      .from("visits")
+      .select("course, path")
+      .not("course", "is", null)
+      .gte("created_at", since.toISOString());
+    if (error) throw error;
+    for (const raw of data ?? []) {
+      const rowData = raw as { course: string | null; path: string | null };
+      if (!rowData.course) continue;
+      const target = row(rowData.course);
+      if ((rowData.path ?? "").includes("action=inquiry")) target.inquiryClicks += 1;
+      else target.visits += 1;
+    }
+  } catch (error) {
+    console.error("[data] getCourseStats 방문 집계 실패", error);
+  }
+
+  try {
+    const { data, error } = await db()
+      .from("inquiries")
+      .select("course")
+      .not("course", "is", null)
+      .gte("created_at", since.toISOString());
+    if (error) throw error;
+    for (const raw of data ?? []) {
+      const course = (raw as { course: string | null }).course;
+      if (!course) continue;
+      row(course).inquiries += 1;
+    }
+  } catch (error) {
+    console.error("[data] getCourseStats 문의 집계 실패", error);
+  }
+
+  return Array.from(map.values()).sort((a, b) => b.inquiries - a.inquiries || b.visits - a.visits);
+}
+
 export type RevenueChannelKey = "direct" | "airbnb" | "naver" | "other";
 export type ChannelRevenue = { bookings: number; sales: number; commission: number };
 
