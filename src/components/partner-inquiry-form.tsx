@@ -116,25 +116,10 @@ export default function PartnerInquiryForm() {
 
   return (
     <form onSubmit={onSubmit} className="card p-6 sm:p-8">
-      <fieldset>
-        <legend className="label">상담 대상</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-cream-300 bg-white p-3.5 text-[13px] has-[:checked]:border-forest-500 has-[:checked]:bg-forest-50">
-            <input type="radio" name="partnerType" value="pension" defaultChecked className="mt-0.5 h-4 w-4 text-forest-700" />
-            <span>
-              <span className="block font-semibold text-forest-800">펜션 사업자</span>
-              <span className="block text-[12px] text-forest-500">운영 중이거나 오픈 준비 중인 펜션</span>
-            </span>
-          </label>
-          <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-cream-300 bg-white p-3.5 text-[13px] has-[:checked]:border-forest-500 has-[:checked]:bg-forest-50">
-            <input type="radio" name="partnerType" value="homeowner" className="mt-0.5 h-4 w-4 text-forest-700" />
-            <span>
-              <span className="block font-semibold text-forest-800">개인 주택·세컨하우스 집주인</span>
-              <span className="block text-[12px] text-forest-500">주말주택, 빈집, 임대 준비 중인 집</span>
-            </span>
-          </label>
-        </div>
-      </fieldset>
+      <input type="hidden" name="partnerType" value="pension" />
+      <p className="rounded-xl bg-cream-100/70 px-4 py-3 text-[12px] leading-relaxed text-forest-600">
+        숙박(펜션·캠핑장) 파트너 상담입니다. 주말주택·개인주택 청소·수리는 홈케어로 따로 안내합니다.
+      </p>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
