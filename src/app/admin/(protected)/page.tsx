@@ -49,10 +49,11 @@ export default async function AdminDashboardPage() {
         href="/admin/guide"
         className="block rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 transition hover:bg-emerald-100/70"
       >
-        <p className="text-[12px] font-semibold text-emerald-800">새 기능 · 2026-12-17 업데이트</p>
+        <p className="text-[12px] font-semibold text-emerald-800">새 기능 · 2026-12-18 업데이트</p>
         <p className="mt-1 text-[13px] leading-relaxed text-emerald-900">
-          에어비앤비 iCal 양방향 · 네이버 예약 알림 등록이 들어갔습니다. 쓰는 법과 이번에 바뀐 화면을 한 장으로
-          정리했습니다. <span className="font-semibold underline underline-offset-2">사용 안내 보기 →</span>
+          첫 화면을 코스 중심으로 바꾸고, 파트너 안내를 6섹션으로 줄였습니다(CCTV 계산기 삭제). 코스별 유입도
+          이 화면 아래에서 확인하실 수 있습니다.{' '}
+          <span className="font-semibold underline underline-offset-2">사용 안내 보기 →</span>
         </p>
       </Link>
 
